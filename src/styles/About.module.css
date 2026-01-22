@@ -1,0 +1,703 @@
+/* About.module.css - Version Ultra Premium Noir & Or */
+
+/* Variables de couleurs */
+:root {
+  --black-primary: #0a0a0a;
+  --black-secondary: #1a1a1a;
+  --black-tertiary: #2a2a2a;
+  
+  --gold-primary: #d4af37;
+  --gold-secondary: #ffd700;
+  --gold-accent: #ffed4e;
+  --gold-dark: #b8860b;
+  --gold-glow: rgba(212, 175, 55, 0.3);
+  
+  --white: #ffffff;
+  --white-muted: rgba(255, 255, 255, 0.8);
+  --white-dim: rgba(255, 255, 255, 0.6);
+  
+  --gradient-gold: linear-gradient(135deg, var(--gold-primary), var(--gold-secondary));
+  --gradient-dark: linear-gradient(135deg, var(--black-primary), var(--black-secondary));
+  
+  --shadow-sm: 0 2px 4px rgba(0, 0, 0, 0.5);
+  --shadow-md: 0 4px 8px rgba(0, 0, 0, 0.6);
+  --shadow-lg: 0 8px 16px rgba(0, 0, 0, 0.7);
+  --shadow-gold: 0 0 20px var(--gold-glow);
+  --shadow-gold-strong: 0 0 40px rgba(212, 175, 55, 0.5);
+  
+  --border-radius-sm: 8px;
+  --border-radius: 12px;
+  --border-radius-lg: 20px;
+  
+  --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  --transition-slow: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Section principale */
+.aboutSection {
+  padding: 100px 0;
+  background: var(--black-primary);
+  position: relative;
+  overflow: hidden;
+  min-height: 100vh;
+}
+
+.aboutSection::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--gold-primary), transparent);
+  opacity: 0.3;
+}
+
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 40px;
+  position: relative;
+  z-index: 1;
+}
+
+/* En-tête de section */
+.sectionHeader {
+  margin-bottom: 60px;
+  text-align: center;
+  position: relative;
+}
+
+.sectionNumber {
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: var(--gold-primary);
+  margin-bottom: 10px;
+  display: block;
+  letter-spacing: 2px;
+}
+
+.title {
+  font-size: 3.5rem;
+  font-weight: 800;
+  margin-bottom: 20px;
+  color: var(--white);
+  font-family: 'Cinzel', serif;
+}
+
+.titleHighlight {
+  color: var(--gold-primary);
+  position: relative;
+}
+
+.titleHighlight::after {
+  content: '';
+  position: absolute;
+  bottom: -5px;
+  left: 0;
+  width: 100%;
+  height: 2px;
+  background: var(--gradient-gold);
+  transform: scaleX(0);
+  transform-origin: left;
+  animation: highlightIn 1s ease forwards 0.5s;
+}
+
+@keyframes highlightIn {
+  to { transform: scaleX(1); }
+}
+
+.titleLine {
+  width: 100px;
+  height: 2px;
+  background: var(--gradient-gold);
+  margin: 20px auto;
+}
+
+/* Grille de contenu */
+.contentGrid {
+  display: grid;
+  grid-template-columns: 1fr 1.2fr;
+  gap: 40px;
+  margin-bottom: 80px;
+}
+
+/* Colonne introduction */
+.introColumn {
+  display: flex;
+  flex-direction: column;
+  gap: 30px;
+}
+
+.introCard {
+  background: rgba(26, 26, 26, 0.8);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(212, 175, 55, 0.1);
+  border-radius: var(--border-radius-lg);
+  padding: 40px;
+  box-shadow: var(--shadow-lg);
+  transition: var(--transition);
+}
+
+.introCard:hover {
+  border-color: rgba(212, 175, 55, 0.3);
+  transform: translateY(-5px);
+}
+
+.subtitle {
+  font-size: 1.8rem;
+  font-weight: 700;
+  color: var(--white);
+  margin-bottom: 20px;
+  font-family: 'Cinzel', serif;
+}
+
+.description {
+  font-size: 1.1rem;
+  line-height: 1.6;
+  color: var(--white-dim);
+  margin-bottom: 30px;
+}
+
+/* Philosophie */
+.philosophy {
+  margin: 30px 0;
+}
+
+.philosophyTitle {
+  font-size: 1.4rem;
+  color: var(--white);
+  margin-bottom: 20px;
+  font-weight: 600;
+}
+
+.philosophyItems {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 15px;
+}
+
+.philosophyItem {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 15px;
+  background: rgba(212, 175, 55, 0.05);
+  border: 1px solid rgba(212, 175, 55, 0.1);
+  border-radius: var(--border-radius);
+  transition: var(--transition);
+}
+
+.philosophyItem:hover {
+  background: rgba(212, 175, 55, 0.1);
+  border-color: rgba(212, 175, 55, 0.3);
+  transform: translateX(5px);
+}
+
+.philosophyIcon {
+  font-size: 1.2rem;
+  color: var(--gold-primary);
+}
+
+.philosophyText {
+  font-size: 0.95rem;
+  color: var(--white-muted);
+}
+
+/* Éducation */
+.education {
+  margin-top: 40px;
+}
+
+.educationTitle {
+  font-size: 1.4rem;
+  color: var(--white);
+  margin-bottom: 20px;
+  font-weight: 600;
+}
+
+.educationItems {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.educationCard {
+  display: flex;
+  align-items: flex-start;
+  gap: 20px;
+  padding: 25px;
+  background: rgba(26, 26, 26, 0.8);
+  border: 1px solid rgba(212, 175, 55, 0.1);
+  border-radius: var(--border-radius);
+  transition: var(--transition);
+}
+
+.educationCard:hover {
+  border-color: rgba(212, 175, 55, 0.3);
+  transform: translateX(5px);
+}
+
+.educationIcon {
+  font-size: 2rem;
+  color: var(--gold-primary);
+  flex-shrink: 0;
+}
+
+.educationContent h4 {
+  font-size: 1.1rem;
+  color: var(--white);
+  margin-bottom: 5px;
+  font-weight: 600;
+}
+
+.educationContent p {
+  color: var(--white-dim);
+  margin-bottom: 5px;
+}
+
+.educationYear {
+  display: inline-block;
+  padding: 4px 12px;
+  background: rgba(212, 175, 55, 0.1);
+  color: var(--gold-primary);
+  border-radius: 20px;
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+/* Contact card */
+.contactCard {
+  background: rgba(26, 26, 26, 0.8);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(212, 175, 55, 0.1);
+  border-radius: var(--border-radius-lg);
+  padding: 40px;
+  box-shadow: var(--shadow-lg);
+}
+
+.contactTitle {
+  font-size: 1.4rem;
+  color: var(--white);
+  margin-bottom: 25px;
+  font-weight: 600;
+}
+
+.contactInfo {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.contactItem {
+  display: flex;
+  align-items: flex-start;
+  gap: 20px;
+  padding: 20px;
+  background: rgba(212, 175, 55, 0.05);
+  border: 1px solid rgba(212, 175, 55, 0.1);
+  border-radius: var(--border-radius);
+  transition: var(--transition);
+  text-decoration: none;
+  color: inherit;
+}
+
+.contactItem:hover {
+  background: rgba(212, 175, 55, 0.1);
+  border-color: rgba(212, 175, 55, 0.3);
+  transform: translateX(5px);
+}
+
+.contactIcon {
+  font-size: 1.5rem;
+  color: var(--gold-primary);
+  flex-shrink: 0;
+}
+
+.contactDetails strong {
+  display: block;
+  color: var(--white);
+  margin-bottom: 5px;
+  font-weight: 600;
+}
+
+.contactDetails p {
+  color: var(--white-dim);
+  margin-bottom: 5px;
+}
+
+.contactDetails small {
+  color: var(--white-dim);
+  opacity: 0.8;
+}
+
+/* Colonne compétences */
+.skillsColumn {
+  display: flex;
+  flex-direction: column;
+  gap: 30px;
+}
+
+.skillsCard {
+  background: rgba(26, 26, 26, 0.8);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(212, 175, 55, 0.1);
+  border-radius: var(--border-radius-lg);
+  padding: 40px;
+  box-shadow: var(--shadow-lg);
+}
+
+.skillsTitle {
+  font-size: 1.8rem;
+  color: var(--white);
+  margin-bottom: 30px;
+  font-weight: 700;
+  font-family: 'Cinzel', serif;
+}
+
+.skillCategory {
+  margin-bottom: 30px;
+}
+
+.categoryTitle {
+  font-size: 1.2rem;
+  color: var(--gold-primary);
+  margin-bottom: 20px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-weight: 600;
+}
+
+.categoryIcon {
+  font-size: 1.4rem;
+}
+
+.skillItems {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.skillItem {
+  margin-bottom: 15px;
+}
+
+.skillHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 8px;
+}
+
+.skillName {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-weight: 600;
+  color: var(--white);
+}
+
+.skillIcon {
+  font-size: 1.4rem;
+  color: var(--gold-primary);
+}
+
+.skillPercentage {
+  color: var(--gold-primary);
+  font-weight: 600;
+  font-size: 0.9rem;
+}
+
+.skillBar {
+  height: 6px;
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 3px;
+  overflow: hidden;
+}
+
+.skillLevel {
+  height: 100%;
+  background: var(--gradient-gold);
+  border-radius: 3px;
+  transition: width 1s ease;
+}
+
+/* Métriques */
+.metricsGrid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 20px;
+}
+
+.metricCard {
+  background: rgba(26, 26, 26, 0.8);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(212, 175, 55, 0.1);
+  border-radius: var(--border-radius);
+  padding: 30px;
+  text-align: center;
+  transition: var(--transition);
+  position: relative;
+  overflow: hidden;
+}
+
+.metricCard:hover {
+  border-color: rgba(212, 175, 55, 0.3);
+  transform: translateY(-5px);
+}
+
+.metricCard::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: var(--gradient-gold);
+  opacity: 0;
+  transition: var(--transition);
+}
+
+.metricCard:hover::before {
+  opacity: 1;
+}
+
+.metricValue {
+  font-size: 2.5rem;
+  font-weight: 800;
+  color: var(--gold-primary);
+  margin-bottom: 10px;
+  display: block;
+}
+
+.metricLabel {
+  font-size: 0.9rem;
+  color: var(--white-dim);
+}
+
+.metricBar {
+  width: 30px;
+  height: 3px;
+  background: var(--gradient-gold);
+  margin: 15px auto 0;
+  border-radius: 2px;
+}
+
+/* Objectifs */
+.goalsSection {
+  margin-top: 80px;
+}
+
+.goalsTitle {
+  font-size: 2rem;
+  color: var(--white);
+  text-align: center;
+  margin-bottom: 50px;
+  font-weight: 700;
+  font-family: 'Cinzel', serif;
+}
+
+.goalsGrid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 30px;
+}
+
+.goalCard {
+  background: rgba(26, 26, 26, 0.8);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(212, 175, 55, 0.1);
+  border-radius: var(--border-radius-lg);
+  padding: 40px 30px;
+  text-align: center;
+  transition: var(--transition);
+}
+
+.goalCard:hover {
+  border-color: rgba(212, 175, 55, 0.3);
+  transform: translateY(-10px);
+  box-shadow: var(--shadow-gold);
+}
+
+.goalIcon {
+  font-size: 3rem;
+  color: var(--gold-primary);
+  margin-bottom: 20px;
+}
+
+.goalCard h4 {
+  font-size: 1.2rem;
+  color: var(--white);
+  margin-bottom: 15px;
+  font-weight: 600;
+}
+
+.goalCard p {
+  color: var(--white-dim);
+  font-size: 0.95rem;
+  line-height: 1.5;
+}
+
+/* CTA */
+.ctaSection {
+  text-align: center;
+  margin-top: 80px;
+  padding: 60px;
+  background: linear-gradient(135deg, rgba(212, 175, 55, 0.05), rgba(212, 175, 55, 0.02));
+  border: 1px solid rgba(212, 175, 55, 0.1);
+  border-radius: var(--border-radius-lg);
+  position: relative;
+  overflow: hidden;
+}
+
+.ctaSection::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(212, 175, 55, 0.1), transparent);
+  animation: shimmer 3s infinite;
+}
+
+@keyframes shimmer {
+  100% {
+    left: 100%;
+  }
+}
+
+.ctaText {
+  font-size: 1.8rem;
+  color: var(--white);
+  margin-bottom: 30px;
+  font-weight: 600;
+  position: relative;
+  z-index: 1;
+}
+
+.ctaButton {
+  display: inline-flex;
+  align-items: center;
+  gap: 15px;
+  background: var(--gradient-gold);
+  color: var(--black-primary);
+  padding: 18px 40px;
+  font-size: 1.1rem;
+  font-weight: 700;
+  border-radius: var(--border-radius);
+  text-decoration: none;
+  transition: var(--transition);
+  position: relative;
+  z-index: 1;
+  overflow: hidden;
+}
+
+.ctaButton::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+  transition: var(--transition-slow);
+}
+
+.ctaButton:hover::before {
+  left: 100%;
+}
+
+.ctaButton:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--shadow-gold-strong);
+}
+
+.ctaArrow {
+  font-size: 1.2rem;
+  transition: transform 0.3s ease;
+}
+
+.ctaButton:hover .ctaArrow {
+  transform: translateX(5px);
+}
+
+/* Responsive */
+@media (max-width: 1024px) {
+  .contentGrid {
+    grid-template-columns: 1fr;
+    gap: 30px;
+  }
+  
+  .goalsGrid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  
+  .title {
+    font-size: 2.8rem;
+  }
+}
+
+@media (max-width: 768px) {
+  .container {
+    padding: 0 20px;
+  }
+  
+  .aboutSection {
+    padding: 60px 0;
+  }
+  
+  .title {
+    font-size: 2.2rem;
+  }
+  
+  .philosophyItems {
+    grid-template-columns: 1fr;
+  }
+  
+  .metricsGrid {
+    grid-template-columns: 1fr;
+  }
+  
+  .goalsGrid {
+    grid-template-columns: 1fr;
+  }
+  
+  .ctaSection {
+    padding: 40px 20px;
+  }
+  
+  .ctaText {
+    font-size: 1.4rem;
+  }
+  
+  .sectionHeader {
+    margin-bottom: 40px;
+  }
+}
+
+@media (max-width: 480px) {
+  .title {
+    font-size: 1.8rem;
+  }
+  
+  .introCard,
+  .skillsCard,
+  .contactCard {
+    padding: 25px;
+  }
+  
+  .subtitle {
+    font-size: 1.4rem;
+  }
+  
+  .skillsTitle {
+    font-size: 1.4rem;
+  }
+  
+  .ctaButton {
+    padding: 15px 30px;
+    font-size: 1rem;
+  }
+}
