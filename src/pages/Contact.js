@@ -1,4 +1,14 @@
 import React, { useState } from "react";
+import { 
+  FaEnvelope, 
+  FaFacebook, 
+  FaGithub,
+  FaWhatsapp,
+  FaBuilding,
+  FaCalendarAlt,
+  FaHandshake,
+  FaLightbulb
+} from "react-icons/fa";
 import styles from "../styles/Contact.module.css";
 
 export default function Contact() {
@@ -8,7 +18,8 @@ export default function Contact() {
     company: "",
     subject: "",
     message: "",
-    timeline: "1-3 mois"
+    timeline: "1-3 mois",
+    collaboration: ""
   });
 
   const [isSubmitting, setIsSubmitting] = useState(false);
@@ -67,6 +78,7 @@ export default function Contact() {
 🏢 *Société:* ${formData.company || "Non spécifié"}
 🎯 *Nature du projet:* ${formData.subject || "Non spécifié"}
 ⏰ *Délai souhaité:* ${formData.timeline}
+🤝 *Type de collaboration:* ${formData.collaboration || "Non spécifié"}
 
 📝 *Message:*
 ${formData.message}
@@ -78,7 +90,7 @@ _Envoyé via Portfolio - ${new Date().toLocaleDateString('fr-FR')}_
     // Encoder le message pour URL
     const encodedMessage = encodeURIComponent(whatsappMessage);
     
-    // Numéro WhatsApp formaté (supprimer le + pour certains appareils)
+    // Numéro WhatsApp formaté
     const phoneNumber = "261389893867";
     
     // URL WhatsApp avec pré-remplissage
@@ -95,7 +107,8 @@ _Envoyé via Portfolio - ${new Date().toLocaleDateString('fr-FR')}_
         company: "",
         subject: "",
         message: "",
-        timeline: "1-3 mois"
+        timeline: "1-3 mois",
+        collaboration: ""
       });
       setIsSubmitting(false);
       
@@ -106,26 +119,35 @@ _Envoyé via Portfolio - ${new Date().toLocaleDateString('fr-FR')}_
 
   const contactInfo = [
     {
-      icon: "✉️",
+      icon: <FaEnvelope />,
       title: "Email",
       value: "mandaliantsoa6@gmail.com",
       link: "mailto:mandaliantsoa6@gmail.com",
       action: "Écrivez-moi"
     },
     {
-      icon: "💼",
+      icon: <FaFacebook />,
       title: "Facebook",
       value: "facebook.com/MandaNilaina",
       link: "https://web.facebook.com/manda.nilaina.2025?locale=fr_FR",
       action: "Suivez-moi"
     },
     {
-      icon: "💻",
+      icon: <FaGithub />,
       title: "GitHub",
       value: "github.com/MandaNilaina",
       link: "https://github.com/MandaLiantspa",
       action: "Voir mon code"
     }
+  ];
+
+  const expertiseTags = [
+    "Développement Web",
+    "Applications Mobile",
+    "Solutions E-commerce",
+    "API & Microservices",
+    "Bases de Données",
+    "Déploiement & DevOps"
   ];
 
   return (
@@ -150,12 +172,16 @@ _Envoyé via Portfolio - ${new Date().toLocaleDateString('fr-FR')}_
           {/* Colonne gauche : Informations */}
           <div className={styles.infoColumn}>
             <div className={styles.infoCard}>
-              <h3 className={styles.infoTitle}>Contact Direct</h3>
+              <h3 className={styles.infoTitle}>
+                <FaEnvelope style={{ marginRight: '10px' }} />
+                Contact Direct
+              </h3>
               <p className={styles.infoDescription}>
                 Pour une réponse rapide, contactez-moi directement via WhatsApp.
                 Je réponds généralement dans l'heure.
               </p>
               
+              {/* Méthodes de contact - ICÔNES SEULEMENT */}
               <div className={styles.contactMethods}>
                 {contactInfo.map((item, index) => (
                   <a 
@@ -164,12 +190,10 @@ _Envoyé via Portfolio - ${new Date().toLocaleDateString('fr-FR')}_
                     target="_blank"
                     rel="noopener noreferrer"
                     className={styles.contactMethod}
+                    title={`${item.title}: ${item.value}`} // Tooltip au survol
                   >
-                    <div className={styles.contactIcon}>{item.icon}</div>
-                    <div className={styles.contactDetails}>
-                      <span className={styles.contactTitle}>{item.title}</span>
-                      <span className={styles.contactValue}>{item.value}</span>
-                      <small className={styles.contactAction}>{item.action} →</small>
+                    <div className={styles.contactIcon}>
+                      {item.icon}
                     </div>
                   </a>
                 ))}
@@ -177,7 +201,7 @@ _Envoyé via Portfolio - ${new Date().toLocaleDateString('fr-FR')}_
               
               <div className={styles.whatsappNote}>
                 <div className={styles.whatsappBadge}>
-                  <span className={styles.badgeIcon}>💬</span>
+                  <FaWhatsapp className={styles.badgeIcon} />
                   <div>
                     <strong>WhatsApp recommandé</strong>
                     <small>Réponse rapide garantie</small>
@@ -191,14 +215,16 @@ _Envoyé via Portfolio - ${new Date().toLocaleDateString('fr-FR')}_
 
             {/* Types de projets */}
             <div className={styles.projectTypes}>
-              <h4 className={styles.projectTypesTitle}>Expertises</h4>
+              <h4 className={styles.projectTypesTitle}>
+                <FaLightbulb style={{ marginRight: '10px' }} />
+                Expertises
+              </h4>
               <div className={styles.projectTags}>
-                <span className={styles.projectTag}>Développement Web</span>
-                <span className={styles.projectTag}>Applications Mobile</span>
-                <span className={styles.projectTag}>Solutions E-commerce</span>
-                <span className={styles.projectTag}>API & Microservices</span>
-                <span className={styles.projectTag}>Bases de Données</span>
-                <span className={styles.projectTag}>Déploiement & DevOps</span>
+                {expertiseTags.map((tag, index) => (
+                  <span key={index} className={styles.projectTag}>
+                    {tag}
+                  </span>
+                ))}
               </div>
             </div>
           </div>
@@ -207,7 +233,8 @@ _Envoyé via Portfolio - ${new Date().toLocaleDateString('fr-FR')}_
           <div className={styles.formColumn}>
             <div className={styles.formCard}>
               <h3 className={styles.formTitle}>
-                📩 Formulaire de Contact
+                <FaEnvelope style={{ marginRight: '10px' }} />
+                Formulaire de Contact
                 <small>Remplissez et envoyez directement sur WhatsApp</small>
               </h3>
               
@@ -262,6 +289,7 @@ _Envoyé via Portfolio - ${new Date().toLocaleDateString('fr-FR')}_
                   {/* Société */}
                   <div className={styles.formGroup}>
                     <label htmlFor="company" className={styles.formLabel}>
+                      <FaBuilding style={{ marginRight: '5px', fontSize: '0.9em' }} />
                       Société / Organisation
                     </label>
                     <input
@@ -302,6 +330,7 @@ _Envoyé via Portfolio - ${new Date().toLocaleDateString('fr-FR')}_
                   {/* Timeline */}
                   <div className={styles.formGroup}>
                     <label htmlFor="timeline" className={styles.formLabel}>
+                      <FaCalendarAlt style={{ marginRight: '5px', fontSize: '0.9em' }} />
                       Délai Souhaité
                     </label>
                     <select
@@ -323,12 +352,14 @@ _Envoyé via Portfolio - ${new Date().toLocaleDateString('fr-FR')}_
                   {/* Type de collaboration */}
                   <div className={styles.formGroup}>
                     <label htmlFor="collaboration" className={styles.formLabel}>
+                      <FaHandshake style={{ marginRight: '5px', fontSize: '0.9em' }} />
                       Type de Collaboration
                     </label>
                     <select
                       id="collaboration"
                       name="collaboration"
                       className={styles.formSelect}
+                      value={formData.collaboration}
                       onChange={handleChange}
                       disabled={isSubmitting}
                     >
@@ -381,7 +412,7 @@ _Envoyé via Portfolio - ${new Date().toLocaleDateString('fr-FR')}_
                     </>
                   ) : (
                     <>
-                      <span className={styles.whatsappIcon}>💬</span>
+                      <FaWhatsapp className={styles.whatsappIcon} />
                       Envoyer sur WhatsApp
                       <span className={styles.buttonArrow}>→</span>
                     </>
@@ -389,7 +420,7 @@ _Envoyé via Portfolio - ${new Date().toLocaleDateString('fr-FR')}_
                 </button>
 
                 <div className={styles.formNote}>
-                  <div className={styles.noteIcon}>ℹ️</div>
+                  <FaWhatsapp className={styles.noteIcon} />
                   <p className={styles.noteText}>
                     Après validation, vous serez redirigé vers WhatsApp avec votre message pré-rempli.
                     Il vous suffira d'appuyer sur "Envoyer" pour me contacter directement.
@@ -408,8 +439,14 @@ _Envoyé via Portfolio - ${new Date().toLocaleDateString('fr-FR')}_
             Développeur Full-Stack & Solution Architect
           </p>
           <div className={styles.footerBadges}>
-            <span className={styles.footerBadge}>🚀 Disponible pour de nouveaux projets</span>
-            <span className={styles.footerBadge}>💬 Réponse rapide garantie</span>
+            <span className={styles.footerBadge}>
+              <FaWhatsapp style={{ marginRight: '5px' }} />
+              Disponible pour de nouveaux projets
+            </span>
+            <span className={styles.footerBadge}>
+              <FaEnvelope style={{ marginRight: '5px' }} />
+              Réponse rapide garantie
+            </span>
           </div>
         </div>
       </div>

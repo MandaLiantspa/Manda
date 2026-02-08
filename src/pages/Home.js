@@ -5,9 +5,11 @@ export default function Home() {
   const [typedText, setTypedText] = useState("");
   const [currentIndex, setCurrentIndex] = useState(0);
   const [isDeleting, setIsDeleting] = useState(false);
-  const roles = ["Junior Full-Stack Engineer", "Solution Architect", "Tech Lead", "DevOps"];
+  const roles = ["Étudiant Master IA", "Développeur Python", "Ingénieur Logiciel", "Chercheur en IA"];
   const currentRole = roles[Math.floor(currentIndex / 2) % roles.length];
+  const [showPythonCode, setShowPythonCode] = useState(false);
 
+  // Animation de texte typewriter
   useEffect(() => {
     const timer = setTimeout(() => {
       if (!isDeleting) {
@@ -27,6 +29,14 @@ export default function Home() {
     }, isDeleting ? 50 : 150);
     return () => clearTimeout(timer);
   }, [typedText, isDeleting, currentRole]);
+
+  // Animation pour le code Python
+  useEffect(() => {
+    const timer = setTimeout(() => {
+      setShowPythonCode(true);
+    }, 500);
+    return () => clearTimeout(timer);
+  }, []);
 
   const scrollToProjects = () => {
     const projectsSection = document.getElementById("projects");
@@ -49,35 +59,57 @@ export default function Home() {
   };
 
   const downloadCV = () => {
-    // Créer un lien pour télécharger le CV
     const link = document.createElement('a');
     link.href = './manda.pdf';
     link.download = 'Dimbinilaina_Manda_CV.pdf';
     document.body.appendChild(link);
     link.click();
     document.body.removeChild(link);
-    
-    // Notification
-    console.log("CV téléchargé !");
   };
 
   const stats = [
-    { value: "2+", label: "Années d'Expertise" },
-    { value: "5+", label: "Projets Complexes" },
-    { value: "80,9%", label: "Satisfaction Client" },
-    { value: "8+", label: "Technologies Maîtrisées" },
+    { value: "Master 1", label: "Ingénierie Logicielle & IA" },
+    { value: "5+", label: "Projets Académiques" },
+    { value: "100%", label: "Motivation" },
+    { value: "10+", label: "Technologies Explorées" },
   ];
 
   const techStack = [
-    { name: "React", level: "Avancé" },
-    { name: "TypeScript", level: "Avancé" },
-    { name: "Node.js", level: "Avancé" },
-    { name: "MySql", level: "Avancé" },
-    { name: "PHP", level: "Avancé" },
-    { name: "PostgreSQL", level: "Expert" },
-    { name: "Python", level: "Avancé" },
-    { name: "C++", level: "Avancé" },
+    { name: "Python", level: "Avancé", icon: "🐍" },
+    { name: "TensorFlow", level: "Intermédiaire", icon: "🧠" },
+    { name: "React", level: "Intermédiaire", icon: "⚛️" },
+    { name: "JavaScript", level: "Intermédiaire", icon: "📜" },
+    { name: "SQL", level: "Intermédiaire", icon: "🗄️" },
+    { name: "Git", level: "Avancé", icon: "📚" },
+    { name: "Docker", level: "Débutant", icon: "🐳" },
+    { name: "PyTorch", level: "Débutant", icon: "🔥" },
   ];
+
+  // Code Python pour afficher votre nom
+  const pythonCode = `# Développeur IA & Ingénieur Logiciel
+# Portfolio Professionnel
+
+class IngenieurIA:
+    def __init__(self):
+        self.nom = "DIMBINILAINA Manda Ny Ony Liantsoa"
+        self.titre = "Étudiant Master 1"
+        self.specialisation = "Science d'Ingénieur Logiciel & IA"
+        self.universite = "Oniversity Fjkm Ravelojaona"
+        
+    def presenter(self):
+        print(f"🔬 {self.nom}")
+        print(f"📚 {self.titre} - {self.specialisation}")
+        print(f"🎓 {self.universite}")
+        return "Prêt à relever les défis de l'IA !"
+
+# Instance du développeur
+moi = IngenieurIA()
+presentation = moi.presenter()
+
+>>> ${showPythonCode ? '🔬 DIMBINILAINA Manda Ny Ony Liantsoa' : ''}
+${showPythonCode ? '>>> 📚 Étudiant Master 1 - Science d\'Ingénieur Logiciel & IA' : ''}
+${showPythonCode ? '>>> 🎓 Oniversity Fjkm Ravelojaona' : ''}
+${showPythonCode ? '>>> "Prêt à relever les défis de l\'IA !"' : ''}`;
 
   return (
     <section className={styles.heroSection} id="hero">
@@ -87,45 +119,67 @@ export default function Home() {
         <div className={styles.gradientOrb2}></div>
         <div className={styles.gradientOrb3}></div>
         <div className={styles.gridOverlay}></div>
+        <div className={styles.codeBackground}></div>
       </div>
 
       <div className={styles.container}>
         <div className={styles.heroLayout}>
-          {/* Colonne gauche: Contenu */}
+          {/* Colonne gauche: Contenu avec code Python */}
           <div className={styles.heroContent}>
             {/* Badge d'introduction */}
             <div className={styles.introBadge}>
               <span className={styles.badgeDot}></span>
-              Disponible pour des missions stratégiques
+              Étudiant Passionné en Intelligence Artificielle
             </div>
 
-            {/* Titre principal */}
-            <div className={styles.titleContainer}>
-              <h1 className={styles.preTitle}>Bonjour, je suis</h1>
-              <div className={styles.mainTitleWrapper}>
-                <h1 className={styles.mainTitle}>
-                  <span className={styles.nameHighlight}>DIMBINILAINA Manda Ny Ony Liantsoa</span>
-                </h1>
-                <div className={styles.titleLine}></div>
+            {/* Code Python Style VS Code */}
+            <div className={styles.pythonCodeContainer}>
+              <div className={styles.codeHeader}>
+                <div className={styles.codeDots}>
+                  <span className={styles.codeDotRed}></span>
+                  <span className={styles.codeDotYellow}></span>
+                  <span className={styles.codeDotGreen}></span>
+                </div>
+                <span className={styles.codeFileName}>portfolio.py</span>
               </div>
-              
-              {/* Typing Animation */}
-              <div className={styles.roleContainer}>
-                <span className={styles.rolePrefix}>//</span>
-                <h2 className={styles.roleTitle}>
-                  <span className={styles.typedText}>{typedText}</span>
-                  <span className={styles.cursor}>|</span>
-                </h2>
+              <pre className={styles.pythonCode}>
+                <code>
+                  {pythonCode.split('\n').map((line, index) => (
+                    <div key={index} className={styles.codeLine}>
+                      <span className={styles.lineNumber}>{index + 1}</span>
+                      <span className={`
+                        ${line.includes('#') ? styles.codeComment : ''}
+                        ${line.includes('class') || line.includes('def') ? styles.codeKeyword : ''}
+                        ${line.includes('self.') ? styles.codeAttribute : ''}
+                        ${line.includes('print') || line.includes('>>>') ? styles.codeFunction : ''}
+                        ${line.includes('"Prêt') ? styles.codeString : ''}
+                      `}>
+                        {line}
+                      </span>
+                    </div>
+                  ))}
+                </code>
+              </pre>
+              <div className={styles.codeTerminal}>
+                <span className={styles.terminalPrompt}>$</span>
+                <span className={styles.terminalCommand}> python portfolio.py</span>
+                <span className={styles.cursor}>▋</span>
               </div>
             </div>
 
-            {/* Description */}
+            {/* Typing Animation */}
+            <div className={styles.roleContainer}>
+              <span className={styles.rolePrefix}>#</span>
+              <h2 className={styles.roleTitle}>
+                <span className={styles.typedText}>{typedText}</span>
+                <span className={styles.cursor}>|</span>
+              </h2>
+            </div>
+
+            {/* Description adaptée */}
             <p className={styles.description}>
-              Je suis un <span className={styles.highlight}>développeur senior Full-Stack</span> et 
-              <span className={styles.highlight}> architecte logiciel</span> passionné par la création 
-              de solutions scalables et performantes. Avec une expertise approfondie dans le développement 
-              d'applications web modernes et des architectures cloud, je transforme des idées complexes 
-              en produits robustes et efficaces.
+              Je suis un <span className={styles.highlight}>étudiant en Master 1 d'Ingénierie Logicielle et Intelligence Artificielle</span> passionné par le développement d'<span className={styles.highlight}>applications intelligentes</span> et la <span className={styles.highlight}>recherche en IA</span>. 
+              Actuellement en formation intensive, je combine théorie académique et projets pratiques pour maîtriser les dernières technologies du domaine.
             </p>
 
             {/* Boutons d'action */}
@@ -135,7 +189,8 @@ export default function Home() {
                 onClick={scrollToProjects}
               >
                 <span className={styles.buttonContent}>
-                  Voir mes réalisations
+                  <span className={styles.buttonIcon}>🚀</span>
+                  Découvrir mes projets
                   <svg className={styles.buttonArrow} viewBox="0 0 24 24">
                     <path d="M7.41 8.59L12 13.17l4.59-4.58L18 10l-6 6-6-6 1.41-1.41z"/>
                   </svg>
@@ -145,18 +200,16 @@ export default function Home() {
               
               <button 
                 className={`${styles.ctaButton} ${styles.secondaryButton}`} 
-                onClick={downloadCV}
+                onClick={contactMe}
               >
                 <span className={styles.buttonContent}>
-                  <svg className={styles.downloadIcon} viewBox="0 0 24 24">
-                    <path d="M19 9h-4V3H9v6H5l7 7 7-7zM5 18v2h14v-2H5z"/>
-                  </svg>
-                  Télécharger mon CV
+                  <span className={styles.buttonIcon}>💬</span>
+                  Échanger
                 </span>
               </button>
             </div>
 
-            {/* Stats */}
+            {/* Stats académiques */}
             <div className={styles.statsGrid}>
               {stats.map((stat, index) => (
                 <div key={index} className={styles.statItem}>
@@ -165,95 +218,121 @@ export default function Home() {
                 </div>
               ))}
             </div>
-
-            {/* Tech stack badges */}
-            <div className={styles.techStack}>
-              <div className={styles.techLabel}>Expertises Techniques:</div>
-              <div className={styles.techBadges}>
-                {techStack.map((tech, index) => (
-                  <span key={index} className={styles.techBadge}>
-                    {tech.name}
-                    <span className={styles.techLevel}>{tech.level}</span>
-                  </span>
-                ))}
-              </div>
-            </div>
           </div>
 
-          {/* Colonne droite: Photo */}
+          {/* Colonne droite: Photo et stack technique */}
           <div className={styles.heroImage}>
             <div className={styles.imageContainer}>
               <div className={styles.imageWrapper}>
                 <img 
                   src="./manda1.png" 
-                  alt="Dimbinilaina Manda - junior Developer"
+                  alt="Dimbinilaina Manda - Étudiant en IA"
                   className={styles.profileImage}
                 />
                 <div className={styles.imageGlow}></div>
                 <div className={styles.imageBadge}>
-                  <span className={styles.badgeIcon}>💻</span>
-                  <span className={styles.badgeText}>En ligne</span>
+                  <span className={styles.badgeIcon}>🎯</span>
+                  <span className={styles.badgeText}>En recherche de stage</span>
                 </div>
               </div>
               
-              {/* Badge d'expérience flottant */}
+              {/* Badge académique */}
               <div className={styles.experienceBadge}>
                 <div className={styles.experienceContent}>
-                  <span className={styles.experienceYears}>2+</span>
+                  <span className={styles.experienceYears}>M1</span>
                   <span className={styles.experienceText}>
-                    Années<br/>d'Expertise
+                    Ingénierie<br/>Logicielle & IA
                   </span>
-                </div>
-              </div>
-
-              {/* Badge de certification */}
-              <div className={styles.certificationBadge}>
-                <div className={styles.certificationContent}>
-                  <span className={styles.certIcon}>🏆</span>
-                  <div className={styles.certInfo}>
-                    <span className={styles.certTitle}>Certifié</span>
-                    <span className={styles.certSubtitle}>Full-Stack Dev</span>
-                  </div>
                 </div>
               </div>
             </div>
 
-            {/* Infos complémentaires */}
-            <div className={styles.profileInfo}>
-              <div className={styles.infoItem}>
-                <span className={styles.infoIcon}>🎓</span>
-                <span className={styles.infoText}>Master 1 en Informatique</span>
+            {/* Stack technique avec icônes */}
+            <div className={styles.techStackVisual}>
+              <h3 className={styles.techStackTitle}>Stack Technique</h3>
+              <div className={styles.techGrid}>
+                {techStack.map((tech, index) => (
+                  <div 
+                    key={index} 
+                    className={styles.techCard}
+                    style={{ animationDelay: `${index * 0.1}s` }}
+                  >
+                    <span className={styles.techIcon}>{tech.icon}</span>
+                    <div className={styles.techInfo}>
+                      <span className={styles.techName}>{tech.name}</span>
+                      <div className={styles.skillBar}>
+                        <div 
+                          className={styles.skillLevel}
+                          style={{ 
+                            width: tech.level === 'Avancé' ? '85%' : 
+                                   tech.level === 'Intermédiaire' ? '65%' : '40%'
+                          }}
+                        ></div>
+                      </div>
+                      <span className={styles.techLevel}>{tech.level}</span>
+                    </div>
+                  </div>
+                ))}
               </div>
-              <div className={styles.infoItem}>
-                <span className={styles.infoIcon}>💼</span>
-                <span className={styles.infoText}>Junior Developer</span>
-              </div>
+            </div>
+
+            {/* Objectifs académiques */}
+            <div className={styles.academicGoals}>
+              <h4 className={styles.goalsTitle}>🎯 Objectifs 2024</h4>
+              <ul className={styles.goalsList}>
+                <li>✅ Masteriser Python & TensorFlow</li>
+                <li>🔜 Stage en R&D IA</li>
+                <li>📘 Projet de recherche ML</li>
+                <li>🌍 Contribuer à l'Open Source</li>
+              </ul>
             </div>
           </div>
         </div>
 
         {/* Scroll indicator */}
-        <div className={styles.scrollIndicator}>
+        <div className={styles.scrollIndicator} onClick={scrollToProjects}>
           <div className={styles.mouse}>
             <div className={styles.wheel}></div>
           </div>
-          <span className={styles.scrollText}>Explorer mes compétences</span>
+          <span className={styles.scrollText}>Explorer mon portfolio</span>
         </div>
       </div>
 
-      {/* Floating particles */}
-      <div className={styles.floatingParticles}>
-        {[...Array(20)].map((_, i) => (
+      {/* Floating code elements */}
+      <div className={styles.floatingElements}>
+        {[...Array(15)].map((_, i) => (
           <div 
             key={i} 
-            className={styles.particle}
+            className={styles.codeElement}
             style={{
               left: `${Math.random() * 100}%`,
+              top: `${Math.random() * 100}%`,
               animationDelay: `${Math.random() * 5}s`,
-              animationDuration: `${15 + Math.random() * 10}s`,
             }}
-          ></div>
+          >
+            {['{', '}', '[', ']', '(', ')', ';', '=', 'def', 'class', 'import'].map((char, idx) => (
+              <span key={idx} className={styles.codeChar}>{char}</span>
+            ))}
+          </div>
         ))}
+      </div>
+
+      {/* Terminal-style footer */}
+      <div className={styles.terminalFooter}>
+        <div className={styles.terminalOutput}>
+          <span className={styles.outputLine}>
+            <span className={styles.outputPrompt}>~$</span> whoami
+          </span>
+          <span className={styles.outputLine}>
+            <span className={styles.outputText}>dimbinilaina_manda</span>
+          </span>
+          <span className={styles.outputLine}>
+            <span className={styles.outputPrompt}>~$</span> status --academic
+          </span>
+          <span className={styles.outputLine}>
+            <span className={styles.outputText}>📚 Master 1 IA • 🚀 En formation • 🔍 Recherche de stage</span>
+          </span>
+        </div>
       </div>
     </section>
   );

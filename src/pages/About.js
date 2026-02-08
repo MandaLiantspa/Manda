@@ -19,7 +19,11 @@ import {
   FaRocket,
   FaChartLine,
   FaHandshake,
-  FaBullseye
+  FaBullseye,
+  FaCar,
+  FaShieldAlt,
+  FaTrophy,
+  FaAward
 } from "react-icons/fa";
 import { 
   SiMysql,
@@ -39,7 +43,7 @@ export default function About() {
         <div className={styles.sectionHeader}>
           <span className={styles.sectionNumber}>03.</span>
           <h1 className={styles.title}>
-            <span className={styles.titleHighlight}>Expertise</span> & Parcours
+            <span className={styles.titleHighlight}>Profil</span> & Compétences
           </h1>
           <div className={styles.titleLine}></div>
         </div>
@@ -51,13 +55,14 @@ export default function About() {
           <div className={styles.introColumn}>
             <div className={styles.introCard}>
               <h2 className={styles.subtitle}>
-                Développeur Full-Stack Passionné
+                Étudiant Master IA & Développeur Full-Stack
               </h2>
               <p className={styles.description}>
-                Avec 2 ans d'expérience en développement web, je combine créativité et rigueur technique 
-                pour créer des applications web modernes et performantes. Passionné par l'apprentissage continu, 
-                je maîtrise les technologies frontend et backend tout en suivant les meilleures pratiques 
-                de développement.
+                Actuellement en Master 1 d'Ingénierie Logicielle et Intelligence Artificielle, 
+                je combine théorie académique et pratique technique pour développer des solutions 
+                innovantes. Passionné par le développement web et l'IA, je cherche à appliquer 
+                mes connaissances dans des projets concrets tout en continuant à apprendre les 
+                technologies émergentes.
               </p>
               
               {/* Philosophie technique */}
@@ -65,12 +70,12 @@ export default function About() {
                 <h3 className={styles.philosophyTitle}>Philosophie de Travail</h3>
                 <div className={styles.philosophyItems}>
                   <div className={styles.philosophyItem}>
-                    <div className={styles.philosophyIcon}>✓</div>
-                    <span className={styles.philosophyText}>Code Propre & Maintenable</span>
+                    <div className={styles.philosophyIcon}>🧠</div>
+                    <span className={styles.philosophyText}>Apprentissage Continu</span>
                   </div>
                   <div className={styles.philosophyItem}>
-                    <div className={styles.philosophyIcon}>🔄</div>
-                    <span className={styles.philosophyText}>Apprentissage Continu</span>
+                    <div className={styles.philosophyIcon}>🔬</div>
+                    <span className={styles.philosophyText}>Recherche & Innovation</span>
                   </div>
                   <div className={styles.philosophyItem}>
                     <div className={styles.philosophyIcon}>🎯</div>
@@ -78,23 +83,23 @@ export default function About() {
                   </div>
                   <div className={styles.philosophyItem}>
                     <div className={styles.philosophyIcon}>🤝</div>
-                    <span className={styles.philosophyText}>Collaboration Efficace</span>
+                    <span className={styles.philosophyText}>Collaboration Active</span>
                   </div>
                 </div>
               </div>
 
-              {/* Parcours éducatif */}
+              {/* Parcours éducatif et certifications */}
               <div className={styles.education}>
-                <h3 className={styles.educationTitle}>Formation & Certification</h3>
+                <h3 className={styles.educationTitle}>Formation & Certifications</h3>
                 <div className={styles.educationItems}>
                   <div className={styles.educationCard}>
                     <div className={styles.educationIcon}>
                       <FaGraduationCap />
                     </div>
                     <div className={styles.educationContent}>
-                      <h4>Licence en Informatique</h4>
-                      <p>Université FJKM Ravelojaona</p>
-                      <span className={styles.educationYear}>2025</span>
+                      <h4>Master 1 en Ingénierie Logicielle & IA</h4>
+                      <p>Science d'Ingénieur Logiciel et Intelligence Artificielle</p>
+                      <span className={styles.educationYear}>2026 - En cours</span>
                     </div>
                   </div>
                   <div className={styles.educationCard}>
@@ -103,8 +108,39 @@ export default function About() {
                     </div>
                     <div className={styles.educationContent}>
                       <h4>Auto-formation Intensive</h4>
-                      <p>Développement Web Full-Stack</p>
-                      <span className={styles.educationYear}>2022 - Présent</span>
+                      <p>Développement Web Full-Stack & Data Science</p>
+                      <span className={styles.educationYear}>2026 - Présent</span>
+                    </div>
+                  </div>
+                  
+                  {/* Certification Cyber Swat Madagascar */}
+                  <div className={styles.educationCard}>
+                    <div className={styles.educationIcon}>
+                      <FaTrophy />
+                    </div>
+                    <div className={styles.educationContent}>
+                      <h4>Cyber Swat Madagascar - Winning Team</h4>
+                      <p>2ème Position - UMBREAKABLE OSINT 101 Challenge</p>
+                      <span className={styles.educationYear}>2023</span>
+                      <div className={styles.certificationBadge}>
+                        <FaAward className={styles.badgeIcon} />
+                        <span>Certification Cybersécurité</span>
+                      </div>
+                    </div>
+                  </div>
+                  
+                  {/* Permis de conduire */}
+                  <div className={styles.educationCard}>
+                    <div className={styles.educationIcon}>
+                      <FaCar />
+                    </div>
+                    <div className={styles.educationContent}>
+                      <h4>Permis de Conduire Catégorie A</h4>
+                      <p>Permis moto - Mobilité garantie</p>
+                      <span className={styles.educationYear}>2025</span>
+                      <div className={styles.licenseBadge}>
+                        <span>Catégorie A</span>
+                      </div>
                     </div>
                   </div>
                 </div>
@@ -126,8 +162,8 @@ export default function About() {
                   </div>
                   <div className={styles.contactDetails}>
                     <strong>Localisation</strong>
-                    <p>Antananarivo, Madagascar</p>
-                    <small>Ouvert aux opportunités internationales</small>
+                    <p>Lot 17A Ikianja Ambomangakely, Antananarivo</p>
+                    <small>Mobile et disponible</small>
                   </div>
                 </a>
                 
@@ -137,8 +173,8 @@ export default function About() {
                   </div>
                   <div className={styles.contactDetails}>
                     <strong>Disponibilité</strong>
-                    <p>Immédiate</p>
-                    <small>Temps plein ou freelance</small>
+                    <p>Recherche de stage Master 1 IA</p>
+                    <small>Stage R&D, Développement IA, Web</small>
                   </div>
                 </div>
               </div>
@@ -150,8 +186,65 @@ export default function About() {
             
             {/* Stack technique complète */}
             <div className={styles.skillsCard}>
-              <h3 className={styles.skillsTitle}>Expertise Technique</h3>
+              <h3 className={styles.skillsTitle}>Stack Technique</h3>
               
+              <div className={styles.skillCategory}>
+                <h4 className={styles.categoryTitle}>
+                  <span className={styles.categoryIcon}>🧠</span>
+                  Intelligence Artificielle & Data
+                </h4>
+                <div className={styles.skillItems}>
+                  <div className={styles.skillItem}>
+                    <div className={styles.skillHeader}>
+                      <div className={styles.skillName}>
+                        <FaPython className={styles.skillIcon} />
+                        <span>Python (IA/ML)</span>
+                      </div>
+                      <span className={styles.skillPercentage}>80%</span>
+                    </div>
+                    <div className={styles.skillBar}>
+                      <div className={styles.skillLevel} style={{width: '80%'}}></div>
+                    </div>
+                  </div>
+                  <div className={styles.skillItem}>
+                    <div className={styles.skillHeader}>
+                      <div className={styles.skillName}>
+                        <FaTools className={styles.skillIcon} />
+                        <span>TensorFlow / PyTorch</span>
+                      </div>
+                      <span className={styles.skillPercentage}>70%</span>
+                    </div>
+                    <div className={styles.skillBar}>
+                      <div className={styles.skillLevel} style={{width: '70%'}}></div>
+                    </div>
+                  </div>
+                  <div className={styles.skillItem}>
+                    <div className={styles.skillHeader}>
+                      <div className={styles.skillName}>
+                        <FaDatabase className={styles.skillIcon} />
+                        <span>Data Processing</span>
+                      </div>
+                      <span className={styles.skillPercentage}>75%</span>
+                    </div>
+                    <div className={styles.skillBar}>
+                      <div className={styles.skillLevel} style={{width: '75%'}}></div>
+                    </div>
+                  </div>
+                  <div className={styles.skillItem}>
+                    <div className={styles.skillHeader}>
+                      <div className={styles.skillName}>
+                        <FaChartLine className={styles.skillIcon} />
+                        <span>Data Visualization</span>
+                      </div>
+                      <span className={styles.skillPercentage}>70%</span>
+                    </div>
+                    <div className={styles.skillBar}>
+                      <div className={styles.skillLevel} style={{width: '70%'}}></div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
               <div className={styles.skillCategory}>
                 <h4 className={styles.categoryTitle}>
                   <span className={styles.categoryIcon}>🎨</span>
@@ -255,12 +348,12 @@ export default function About() {
                     <div className={styles.skillHeader}>
                       <div className={styles.skillName}>
                         <FaPython className={styles.skillIcon} />
-                        <span>Python</span>
+                        <span>Python (Backend)</span>
                       </div>
-                      <span className={styles.skillPercentage}>70%</span>
+                      <span className={styles.skillPercentage}>75%</span>
                     </div>
                     <div className={styles.skillBar}>
-                      <div className={styles.skillLevel} style={{width: '70%'}}></div>
+                      <div className={styles.skillLevel} style={{width: '75%'}}></div>
                     </div>
                   </div>
                 </div>
@@ -357,26 +450,26 @@ export default function About() {
               </div>
             </div>
 
-            {/* Métriques réalistes */}
+            {/* Métriques académiques */}
             <div className={styles.metricsGrid}>
               <div className={styles.metricCard}>
-                <div className={styles.metricValue}>2+</div>
-                <div className={styles.metricLabel}>Années d'expérience</div>
+                <div className={styles.metricValue}>Master 1</div>
+                <div className={styles.metricLabel}>Ingénierie Logicielle & IA</div>
                 <div className={styles.metricBar}></div>
               </div>
               <div className={styles.metricCard}>
-                <div className={styles.metricValue}>5+</div>
-                <div className={styles.metricLabel}>Projets réalisés</div>
+                <div className={styles.metricValue}>7+</div>
+                <div className={styles.metricLabel}>Projets Académiques</div>
                 <div className={styles.metricBar}></div>
               </div>
               <div className={styles.metricCard}>
-                <div className={styles.metricValue}>8+</div>
-                <div className={styles.metricLabel}>Technologies</div>
+                <div className={styles.metricValue}>15+</div>
+                <div className={styles.metricLabel}>Technologies Explorées</div>
                 <div className={styles.metricBar}></div>
               </div>
               <div className={styles.metricCard}>
-                <div className={styles.metricValue}>100%</div>
-                <div className={styles.metricLabel}>Engagement</div>
+                <div className={styles.metricValue}>2</div>
+                <div className={styles.metricLabel}>Certifications</div>
                 <div className={styles.metricBar}></div>
               </div>
             </div>
@@ -384,45 +477,45 @@ export default function About() {
           </div>
         </div>
 
-        {/* Objectifs professionnels */}
+        {/* Objectifs académiques et professionnels */}
         <div className={styles.goalsSection}>
-          <h3 className={styles.goalsTitle}>Objectifs & Aspirations</h3>
+          <h3 className={styles.goalsTitle}>Objectifs Académiques & Professionnels</h3>
           <div className={styles.goalsGrid}>
             <div className={styles.goalCard}>
               <div className={styles.goalIcon}>
                 <FaBullseye />
               </div>
-              <h4>Architecture Scalable</h4>
-              <p>Concevoir des architectures robustes et évolutives pour des projets à grande échelle</p>
+              <h4>Stage R&D en IA</h4>
+              <p>Trouver un stage de Master 1 dans la recherche et développement en Intelligence Artificielle</p>
             </div>
             <div className={styles.goalCard}>
               <div className={styles.goalIcon}>
                 <FaRocket />
               </div>
-              <h4>Innovation Technique</h4>
-              <p>Explorer et implémenter les dernières technologies et bonnes pratiques du secteur</p>
+              <h4>Projet de Recherche ML</h4>
+              <p>Développer un projet de recherche en Machine Learning appliqué pour mon Master</p>
             </div>
             <div className={styles.goalCard}>
               <div className={styles.goalIcon}>
                 <FaHandshake />
               </div>
-              <h4>Collaboration Expert</h4>
-              <p>Travailler avec des équipes agiles et contribuer à des projets innovants</p>
+              <h4>Collaboration Industrielle</h4>
+              <p>Travailler avec des entreprises sur des projets concrets en IA et développement web</p>
             </div>
             <div className={styles.goalCard}>
               <div className={styles.goalIcon}>
                 <FaChartLine />
               </div>
-              <h4>Croissance Continue</h4>
-              <p>Évoluer vers des rôles de lead technique et mentorat junior</p>
+              <h4>Expertise Technique</h4>
+              <p>Approfondir mes compétences en Deep Learning et MLOps pour l'année prochaine</p>
             </div>
           </div>
         </div>
 
-        {/* CTA */}
+        {/* CTA pour stage */}
         <div className={styles.ctaSection}>
           <p className={styles.ctaText}>
-            Prêt à transformer vos idées en solutions numériques performantes ?
+            Vous recherchez un stagiaire passionné par l'IA et le développement web ?
           </p>
           <a 
             href="https://wa.me/+261389893867" 
@@ -430,7 +523,7 @@ export default function About() {
             rel="noopener noreferrer"
             className={styles.ctaButton}
           >
-            Discutons de votre projet
+            Discutons d'un stage
             <span className={styles.ctaArrow}>→</span>
           </a>
         </div>
